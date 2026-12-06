@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101b2d">
+  <meta name="description" content="Grace Emeruwa's portfolio featuring financial risk analytics, machine learning, data engineering and Power BI business intelligence projects.">
+  <title>Grace Emeruwa | Data Analytics Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f5f6f2;
+      --paper: #ffffff;
+      --ink: #142238;
+      --muted: #657184;
+      --navy: #101b2d;
+      --navy-2: #172941;
+      --green: #a8c686;
+      --green-dark: #476b43;
+      --lime: #d7e8bd;
+      --line: #e5e9e1;
+      --mono: "DM Mono", monospace;
+      --body: "DM Sans", sans-serif;
+      --display: "Manrope", sans-serif;
+      --radius: 22px;
+      --shadow: 0 22px 60px rgba(16, 27, 45, .09);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--body);
+      line-height: 1.65;
+    }
+    a { color: inherit; }
+    .container { width: min(1120px, calc(100% - 44px)); margin: 0 auto; }
+    .topbar {
+      position: sticky; top: 0; z-index: 20;
+      background: rgba(16, 27, 45, .94);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(255,255,255,.08);
+    }
+    .nav {
+      min-height: 72px; display: flex; align-items: center;
+      justify-content: space-between; gap: 24px;
+    }
+    .brand {
+      color: #fff; text-decoration: none; font: 800 1.05rem var(--display);
+      letter-spacing: -.04em;
+    }
+    .brand span { color: var(--green); }
+    .nav-links { display: flex; align-items: center; gap: 28px; }
+    .nav-links a {
+      color: #d7dfeb; text-decoration: none; font-size: .9rem;
+      transition: color .2s ease;
+    }
+    .nav-links a:hover { color: var(--green); }
+    .nav-links .nav-cta {
+      border: 1px solid rgba(215,232,189,.55); border-radius: 999px;
+      padding: 9px 16px; color: var(--lime);
+    }
+
+    .hero {
+      position: relative; overflow: hidden; color: #fff;
+      background:
+        radial-gradient(ellipse at 82% 18%, rgba(168,198,134,.20), transparent 32%),
+        radial-gradient(ellipse at 10% 100%, rgba(61,101,82,.32), transparent 40%),
+        var(--navy);
+      padding: 104px 0 94px;
+    }
+    .hero::after {
+      content: ""; position: absolute; width: 480px; height: 480px;
+      right: -190px; bottom: -290px; border: 1px solid rgba(215,232,189,.2);
+      border-radius: 50%; box-shadow: 0 0 0 42px rgba(215,232,189,.025), 0 0 0 86px rgba(215,232,189,.02);
+    }
+    .hero-grid {
+      position: relative; z-index: 1; display: grid;
+      grid-template-columns: 1.25fr .75fr; align-items: center; gap: 70px;
+    }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 10px;
+      color: var(--lime); font: 500 .76rem var(--mono);
+      letter-spacing: .12em; text-transform: uppercase;
+    }
+    .eyebrow::before { content: ""; width: 26px; height: 1px; background: var(--green); }
+    h1 {
+      margin: 22px 0 18px; max-width: 720px;
+      font: 800 clamp(2.8rem, 6vw, 5.3rem)/1.04 var(--display);
+      letter-spacing: -.065em;
+    }
+    h1 em { color: var(--green); font-style: normal; }
+    .hero-copy {
+      max-width: 630px; color: #c3cedc;
+      font-size: 1.1rem; line-height: 1.85; margin: 0 0 30px;
+    }
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; }
+    .button {
+      display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+      padding: 13px 19px; border-radius: 999px; text-decoration: none;
+      font-weight: 700; font-size: .92rem; transition: transform .2s, background .2s;
+    }
+    .button:hover { transform: translateY(-3px); }
+    .button-primary { background: var(--green); color: var(--navy); }
+    .button-primary:hover { background: #bdd69f; }
+    .button-outline { color: #fff; border: 1px solid rgba(255,255,255,.25); }
+    .button-outline:hover { background: rgba(255,255,255,.08); }
+
+    .visual-card {
+      position: relative; padding: 25px; border-radius: 26px;
+      background: linear-gradient(145deg, rgba(255,255,255,.12), rgba(255,255,255,.035));
+      border: 1px solid rgba(255,255,255,.16); box-shadow: 0 30px 80px rgba(0,0,0,.18);
+      transform: rotate(2deg);
+    }
+    .visual-top { display: flex; justify-content: space-between; color: #c3cedc; font: .72rem var(--mono); }
+    .visual-title { color: #fff; font: 700 1rem var(--display); margin: 24px 0 4px; }
+    .visual-sub { color: #aab8c9; font-size: .78rem; }
+    .chart {
+      height: 150px; display: flex; align-items: end; gap: 10px;
+      padding: 18px 2px 0; border-bottom: 1px solid rgba(255,255,255,.18);
+      margin-top: 18px;
+    }
+    .bar {
+      flex: 1; min-width: 0; border-radius: 7px 7px 2px 2px;
+      background: linear-gradient(180deg, #cce2ad, #6e966d);
+      opacity: .92;
+    }
+    .chart-labels { display: flex; justify-content: space-between; color: #9eacbd; font: .62rem var(--mono); padding-top: 9px; }
+    .visual-foot { display: flex; gap: 20px; margin-top: 23px; }
+    .visual-metric strong { display: block; color: #fff; font: 700 1.15rem var(--display); }
+    .visual-metric span { color: #aab8c9; font-size: .7rem; }
+
+    .ticker {
+      background: var(--green); color: var(--navy); overflow: hidden;
+      border-bottom: 1px solid rgba(16,27,45,.08);
+    }
+    .ticker-inner {
+      display: flex; justify-content: space-between; gap: 28px;
+      padding: 14px 0; font: 500 .72rem var(--mono);
+      text-transform: uppercase; letter-spacing: .08em; white-space: nowrap;
+    }
+    .ticker span::before { content: "✳"; margin-right: 10px; }
+
+    section { padding: 92px 0; }
+    .section-kicker { color: var(--green-dark); font: 500 .75rem var(--mono); text-transform: uppercase; letter-spacing: .13em; }
+    .section-heading {
+      margin: 12px 0 14px; font: 800 clamp(2rem, 4vw, 3.3rem)/1.12 var(--display);
+      letter-spacing: -.055em; color: var(--ink);
+    }
+    .section-intro { color: var(--muted); max-width: 680px; margin: 0; font-size: 1.02rem; }
+    .about-grid { display: grid; grid-template-columns: .9fr 1.1fr; gap: 70px; align-items: start; }
+    .about-copy { color: var(--muted); font-size: 1.02rem; }
+    .about-copy strong { color: var(--ink); }
+    .focus-panel {
+      background: var(--paper); border: 1px solid var(--line);
+      border-radius: var(--radius); padding: 28px; box-shadow: 0 12px 35px rgba(16,27,45,.04);
+    }
+    .focus-panel h3 { margin: 0 0 18px; font: 700 1rem var(--display); }
+    .skill-list { display: flex; flex-wrap: wrap; gap: 9px; }
+    .skill {
+      padding: 8px 12px; border-radius: 999px; background: #f0f4eb;
+      border: 1px solid #e2ead9; color: #3d5940; font-size: .82rem; font-weight: 600;
+    }
+
+    .projects { background: #edf0e9; }
+    .project-header { display: flex; justify-content: space-between; align-items: end; gap: 24px; margin-bottom: 38px; }
+    .project-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+    .project-card {
+      display: flex; flex-direction: column; min-height: 100%;
+      background: var(--paper); border: 1px solid #e1e6dc;
+      border-radius: 24px; overflow: hidden; box-shadow: 0 14px 38px rgba(16,27,45,.055);
+      transition: transform .25s, box-shadow .25s;
+    }
+    .project-card:hover { transform: translateY(-6px); box-shadow: var(--shadow); }
+    .project-art {
+      min-height: 235px; position: relative; overflow: hidden; padding: 24px;
+      display: flex; flex-direction: column; justify-content: space-between;
+      background: var(--navy); color: #fff;
+    }
+    .project-art.fraud {
+      background:
+        radial-gradient(circle at 80% 30%, rgba(168,198,134,.25), transparent 30%),
+        linear-gradient(135deg, #14263a, #0e1928);
+    }
+    .project-art.bi {
+      background:
+        radial-gradient(circle at 80% 20%, rgba(168,198,134,.3), transparent 28%),
+        linear-gradient(135deg, #243d35, #10231f);
+    }
+    .art-label { font: .7rem var(--mono); color: var(--lime); letter-spacing: .1em; text-transform: uppercase; }
+    .art-heading { max-width: 370px; font: 800 1.75rem/1.15 var(--display); letter-spacing: -.04em; }
+    .art-bottom { display: flex; justify-content: space-between; align-items: end; }
+    .art-number { font: 500 .72rem var(--mono); color: #b7c4d2; }
+    .mini-graph { display: flex; align-items: end; gap: 5px; height: 48px; }
+    .mini-graph i { display: block; width: 8px; border-radius: 3px 3px 0 0; background: var(--green); }
+    .project-body { padding: 27px; display: flex; flex-direction: column; flex: 1; }
+    .project-type { color: var(--green-dark); font: 500 .7rem var(--mono); letter-spacing: .1em; text-transform: uppercase; }
+    .project-body h3 { margin: 9px 0 12px; font: 800 1.42rem/1.25 var(--display); letter-spacing: -.035em; }
+    .project-body p { color: var(--muted); margin: 0 0 18px; font-size: .94rem; }
+    .project-points { padding: 0; margin: 0 0 22px; list-style: none; display: grid; gap: 9px; }
+    .project-points li { color: #465367; font-size: .88rem; padding-left: 20px; position: relative; }
+    .project-points li::before { content: "↗"; position: absolute; left: 0; color: var(--green-dark); font-weight: 700; }
+    .tags { display: flex; flex-wrap: wrap; gap: 7px; margin-top: auto; padding-top: 5px; }
+    .tag { font: .7rem var(--mono); color: #536174; background: #f2f4f0; padding: 6px 9px; border-radius: 6px; }
+    .project-links { display: flex; flex-wrap: wrap; gap: 18px; margin-top: 23px; }
+    .text-link { text-decoration: none; font-weight: 700; font-size: .88rem; color: var(--green-dark); }
+    .text-link:hover { text-decoration: underline; text-underline-offset: 4px; }
+
+    .approach-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 36px; }
+    .approach-item { padding: 25px; background: var(--paper); border: 1px solid var(--line); border-radius: 18px; }
+    .approach-num { color: var(--green-dark); font: .75rem var(--mono); }
+    .approach-item h3 { margin: 12px 0 8px; font: 700 1.05rem var(--display); }
+    .approach-item p { color: var(--muted); font-size: .88rem; margin: 0; }
+
+    .contact {
+      background: var(--navy); color: #fff; padding: 76px 0;
+      position: relative; overflow: hidden;
+    }
+    .contact::after {
+      content: ""; position: absolute; width: 360px; height: 360px; right: -120px; top: -180px;
+      border: 1px solid rgba(215,232,189,.2); border-radius: 50%;
+      box-shadow: 0 0 0 38px rgba(215,232,189,.025), 0 0 0 76px rgba(215,232,189,.02);
+    }
+    .contact-inner { position: relative; z-index: 1; display: flex; align-items: center; justify-content: space-between; gap: 32px; }
+    .contact h2 { color: #fff; margin: 10px 0; font: 800 clamp(2rem, 4vw, 3rem)/1.1 var(--display); letter-spacing: -.05em; }
+    .contact p { color: #bdc8d6; margin: 0; max-width: 560px; }
+    footer { background: #0b1422; color: #9eacbd; padding: 22px 0; font-size: .8rem; }
+    .footer-inner { display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
+    footer a { color: var(--lime); text-decoration: none; }
+
+    @media (max-width: 800px) {
+      .hero-grid, .about-grid { grid-template-columns: 1fr; gap: 42px; }
+      .visual-card { max-width: 480px; transform: none; }
+      .project-grid { grid-template-columns: 1fr; }
+      .approach-grid { grid-template-columns: 1fr; }
+      .project-header, .contact-inner { align-items: start; flex-direction: column; }
+      .hero { padding: 78px 0 72px; }
+      section { padding: 72px 0; }
+    }
+    @media (max-width: 560px) {
+      .container { width: min(100% - 32px, 1120px); }
+      .nav { min-height: 64px; }
+      .nav-links { gap: 14px; }
+      .nav-links a { font-size: .78rem; }
+      .nav-links .nav-cta { display: none; }
+      .hero-copy { font-size: 1rem; }
+      .ticker-inner { justify-content: flex-start; overflow: hidden; }
+      .project-body { padding: 22px; }
+      .project-art { min-height: 210px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <nav class="container nav" aria-label="Main navigation">
+      <a class="brand" href="#home">GRACE<span>.</span>EMERUWA</a>
+      <div class="nav-links">
+        <a href="#about">About</a>
+        <a href="#projects">Projects</a>
+        <a href="#approach">Approach</a>
+        <a class="nav-cta" href="https://github.com/Graceemeruwa">GitHub profile ↗</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="container hero-grid">
+        <div>
+          <div class="eyebrow">Data analytics · Business intelligence</div>
+          <h1>Turning complex data into <em>clear decisions.</em></h1>
+          <p class="hero-copy">
+            I'm Grace Emeruwa, a data analytics professional interested in the stories behind
+            financial activity and business performance. I use analytical thinking, machine
+            learning and business intelligence tools to turn raw data into useful insight.
+          </p>
+          <div class="actions">
+            <a class="button button-primary" href="#projects">Explore my projects <span aria-hidden="true">↘</span></a>
+            <a class="button button-outline" href="https://github.com/Graceemeruwa/Bank-Finance_projects_Repository">View repository ↗</a>
+          </div>
+        </div>
+        <aside class="visual-card" aria-label="Decorative data analytics illustration">
+          <div class="visual-top"><span>ANALYTICS / OVERVIEW</span><span>01 — 02</span></div>
+          <div class="visual-title">From raw data to insight</div>
+          <div class="visual-sub">Explore patterns. Understand performance. Act with context.</div>
+          <div class="chart" aria-hidden="true">
+            <div class="bar" style="height:32%"></div>
+            <div class="bar" style="height:48%"></div>
+            <div class="bar" style="height:41%"></div>
+            <div class="bar" style="height:67%"></div>
+            <div class="bar" style="height:56%"></div>
+            <div class="bar" style="height:82%"></div>
+            <div class="bar" style="height:72%"></div>
+            <div class="bar" style="height:96%"></div>
+          </div>
+          <div class="chart-labels"><span>EXPLORE</span><span>ANALYZE</span><span>COMMUNICATE</span></div>
+          <div class="visual-foot">
+            <div class="visual-metric"><strong>Python</strong><span>ANALYTICS</span></div>
+            <div class="visual-metric"><strong>Power BI</strong><span>REPORTING</span></div>
+            <div class="visual-metric"><strong>SQL</strong><span>DATA</span></div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <div class="ticker" aria-label="Areas of focus">
+      <div class="container ticker-inner">
+        <span>Financial analytics</span><span>Machine learning</span><span>Data storytelling</span><span>Business intelligence</span>
+      </div>
+    </div>
+
+    <section id="about">
+      <div class="container about-grid">
+        <div>
+          <div class="section-kicker">A little about my work</div>
+          <h2 class="section-heading">Curiosity, structure<br>and practical insight.</h2>
+        </div>
+        <div>
+          <div class="about-copy">
+            <p>
+              My work spans financial risk analysis and business intelligence. I enjoy working
+              through the full analytical process: understanding the question, preparing data,
+              exploring patterns, building analytical models and communicating findings in a
+              way that supports action.
+            </p>
+            <p>
+              This portfolio highlights projects where I have applied <strong>Python, machine
+              learning, Power Query, DAX and data modelling</strong> to investigate risk and
+              understand business performance.
+            </p>
+          </div>
+          <div class="focus-panel">
+            <h3>Tools &amp; areas of practice</h3>
+            <div class="skill-list">
+              <span class="skill">Python</span><span class="skill">Pandas</span>
+              <span class="skill">Scikit-learn</span><span class="skill">SHAP</span>
+              <span class="skill">Power BI</span><span class="skill">DAX</span>
+              <span class="skill">Power Query</span><span class="skill">SQL</span>
+              <span class="skill">Exploratory Data Analysis</span><span class="skill">Data Modelling</span>
+              <span class="skill">Machine Learning</span><span class="skill">Data Visualization</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="projects" id="projects">
+      <div class="container">
+        <div class="project-header">
+          <div>
+            <div class="section-kicker">Selected work / 01—02</div>
+            <h2 class="section-heading">Projects with a purpose.</h2>
+            <p class="section-intro">A closer look at analytical work across financial risk and business performance.</p>
+          </div>
+        </div>
+
+        <div class="project-grid">
+          <article class="project-card">
+            <div class="project-art fraud">
+              <div class="art-label">01 / Financial risk intelligence</div>
+              <div class="art-heading">Finding the unusual in everyday transactions.</div>
+              <div class="art-bottom">
+                <span class="art-number">UNSUPERVISED LEARNING</span>
+                <div class="mini-graph" aria-hidden="true">
+                  <i style="height:25%"></i><i style="height:48%"></i><i style="height:35%"></i>
+                  <i style="height:72%"></i><i style="height:54%"></i><i style="height:100%"></i>
+                </div>
+              </div>
+            </div>
+            <div class="project-body">
+              <div class="project-type">Machine learning · Anomaly detection</div>
+              <h3>Bank Fraud Detection &amp; Transaction Analysis</h3>
+              <p>
+                An unsupervised anomaly-detection workflow designed to identify unusual banking
+                transactions through behavioural features and an ensemble of outlier-detection models.
+              </p>
+              <ul class="project-points">
+                <li>Engineered behavioural indicators such as transaction velocity and spending deviation.</li>
+                <li>Combined Isolation Forest, Local Outlier Factor, Minimum Covariance Determinant and One-Class SVM using majority voting.</li>
+                <li>Applied SHAP and decision-tree rule extraction to make model flags easier to interpret.</li>
+                <li>Included fairness review and a business cost-benefit simulation.</li>
+              </ul>
+              <div class="tags">
+                <span class="tag">Python</span><span class="tag">Pandas</span><span class="tag">Scikit-learn</span>
+                <span class="tag">SHAP</span><span class="tag">Anomaly Detection</span><span class="tag">EDA</span>
+              </div>
+              <div class="project-links">
+                <a class="text-link" href="https://github.com/Graceemeruwa/Bank-Finance_projects_Repository/blob/main/bank_fraud_detection_and_transaction_analysis.ipynb" target="_blank" rel="noopener noreferrer">Explore notebook ↗</a>
+                <a class="text-link" href="https://github.com/Graceemeruwa/Bank-Finance_projects_Repository" target="_blank" rel="noopener noreferrer">Repository ↗</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="project-card">
+            <div class="project-art bi">
+              <div class="art-label">02 / Business intelligence</div>
+              <div class="art-heading">Seeing the business behind the numbers.</div>
+              <div class="art-bottom">
+                <span class="art-number">INTERACTIVE POWER BI SUITE</span>
+                <div class="mini-graph" aria-hidden="true">
+                  <i style="height:42%"></i><i style="height:66%"></i><i style="height:52%"></i>
+                  <i style="height:88%"></i><i style="height:73%"></i><i style="height:100%"></i>
+                </div>
+              </div>
+            </div>
+            <div class="project-body">
+              <div class="project-type">Power BI · Business performance</div>
+              <h3>AdventureWorks Business Intelligence Suite</h3>
+              <p>
+                A multi-page BI solution that transforms AdventureWorks retail data into an
+                interactive view of sales, products, customers and regional performance.
+              </p>
+              <ul class="project-points">
+                <li>Designed a star-schema model connecting sales and returns with product, customer, territory and calendar dimensions.</li>
+                <li>Used Power Query to clean, standardize and prepare data across relational tables.</li>
+                <li>Built DAX measures for YTD revenue, month-over-month growth and rolling return-rate analysis.</li>
+                <li>Developed executive, product, customer and geographic report views.</li>
+              </ul>
+              <div class="tags">
+                <span class="tag">Power BI</span><span class="tag">DAX</span><span class="tag">Power Query</span>
+                <span class="tag">Star Schema</span><span class="tag">Data Visualization</span>
+              </div>
+              <div class="project-links">
+                <a class="text-link" href="https://github.com/Graceemeruwa/Bank-Finance_projects_Repository/blob/main/Regional-Sales-and-Business-Intelligence-Report-(AdventureWorks).pbix" target="_blank" rel="noopener noreferrer">View Power BI file ↗</a>
+                <a class="text-link" href="https://github.com/Graceemeruwa/Bank-Finance_projects_Repository" target="_blank" rel="noopener noreferrer">Repository ↗</a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="approach">
+      <div class="container">
+        <div class="section-kicker">How I approach a project</div>
+        <h2 class="section-heading">Good analysis is more<br>than a finished chart.</h2>
+        <p class="section-intro">I focus on a clear analytical process, from understanding the problem to making results understandable.</p>
+        <div class="approach-grid">
+          <article class="approach-item">
+            <div class="approach-num">01 / UNDERSTAND</div>
+            <h3>Start with the question</h3>
+            <p>Clarify the business context, define the problem and identify the information needed to answer it.</p>
+          </article>
+          <article class="approach-item">
+            <div class="approach-num">02 / INVESTIGATE</div>
+            <h3>Prepare and analyze</h3>
+            <p>Clean, structure and explore the data, then apply appropriate analytical methods and models.</p>
+          </article>
+          <article class="approach-item">
+            <div class="approach-num">03 / COMMUNICATE</div>
+            <h3>Make insight usable</h3>
+            <p>Present findings clearly, explain limitations and connect results to practical decisions.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact" id="contact">
+      <div class="container contact-inner">
+        <div>
+          <div class="eyebrow">Let's connect</div>
+          <h2>Interested in the work?</h2>
+          <p>Explore the code, notebooks and project files, or connect with me on GitHub.</p>
+        </div>
+        <a class="button button-primary" href="https://github.com/Graceemeruwa" target="_blank" rel="noopener noreferrer">Visit my GitHub profile ↗</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <span>© <span id="year">2026</span> Grace Emeruwa. Built with purpose and curiosity.</span>
+      <a href="#home">Back to top ↑</a>
+    </div>
+  </footer>
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
